@@ -1,0 +1,452 @@
+﻿@model RapidApiPalatinHotel.Models.HomePageViewModel
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<section class="hero-area">
+    <div class="hero-slides owl-carousel">
+
+        <div class="single-hero-slide d-flex align-items-center justify-content-center">
+            <div class="slide-img bg-img" style="background-image: url(/palatin/img/bg-img/bg-1.jpg);"></div>
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-lg-9">
+                        <div class="hero-slides-content" data-animation="fadeInUp" data-delay="100ms">
+                            <div class="line" data-animation="fadeInUp" data-delay="300ms"></div>
+                            <h2 class="text-white" data-animation="fadeInUp" data-delay="500ms">Tatil Cenneti Sizi Bekliyor</h2>
+                            <p data-animation="fadeInUp" data-delay="700ms">Lüks ve konforlu odalarımızda rahatlayın, kendinizi evinizde hissedin. Mükemmel bir tatil deneyimi için tüm detayları düşündük.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="single-hero-slide d-flex align-items-center justify-content-center">
+            <div class="slide-img bg-img" style="background-image: url(/palatin/img/bg-img/bg-2.jpg);"></div>
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-lg-9">
+                        <div class="hero-slides-content" data-animation="fadeInUp" data-delay="100ms">
+                            <div class="line" data-animation="fadeInUp" data-delay="300ms"></div>
+                            <h2 class="text-white" data-animation="fadeInUp" data-delay="500ms">Unutulmaz Anıların Adresi</h2>
+                            <p data-animation="fadeInUp" data-delay="700ms">Otelimiz, eşsiz manzarası ve kaliteli hizmet anlayışıyla hafızanızdan silinmeyecek anılar biriktirmeniz için idealdir.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="single-hero-slide d-flex align-items-center justify-content-center">
+            <div class="slide-img bg-img" style="background-image: url(/palatin/img/bg-img/bg-3.jpg);"></div>
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-lg-9">
+                        <div class="hero-slides-content" data-animation="fadeInUp" data-delay="100ms">
+                            <div class="line" data-animation="fadeInUp" data-delay="300ms"></div>
+                            <h2 class="text-white" data-animation="fadeInUp" data-delay="500ms">Hayatın Tadını Çıkarın</h2>
+                            <p data-animation="fadeInUp" data-delay="700ms">Profesyonel ekibimiz ve sunduğumuz olanaklarla stresinizi geride bırakın. Huzur dolu bir kaçamağın keyfini çıkarın.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="book-now-area">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-10">
+                <div class="book-now-form">
+                    <form method="post" asp-controller="Home" asp-action="Index">
+                        <!-- Form Group -->
+                        <div class="form-group">
+                            <label for="checkin_date">Giriş Tarihi</label>
+                            <input type="date" name="checkin_date" style="height:30px" />
+                        </div>
+
+                        <!-- Form Group -->
+                        <div class="form-group">
+                            <label for="checkout_date">Çıkış Tarihi</label>
+                            <input type="date" name="checkout_date" style="height:30px" />
+                        </div>
+
+                        <!-- Form Group -->
+                        <div class="form-group">
+                            <label for="adults">Yetişkin</label>
+                            <select class="form-control" id="adults" name="adults">
+                                <option value="1">01</option>
+                                <option value="2">02</option>
+                                <option value="3">03</option>
+                                <option value="4">04</option>
+                                <option value="5">05</option>
+                                <option value="6">06</option>
+                                <option value="7">07</option>
+                                <option value="8">08</option>
+                                <option value="9">09</option>
+                                <option value="10">10</option>
+                            </select>
+                        </div>
+
+                        <!-- Form Group -->
+                        <div class="form-group">
+                            <label for="children">Çocuk</label>
+                            <select class="form-control" id="children" name="children">
+                                <option value="1">01</option>
+                                <option value="2">02</option>
+                                <option value="3">03</option>
+                                <option value="4">04</option>
+                                <option value="5">05</option>
+                                <option value="6">06</option>
+                                <option value="7">07</option>
+                                <option value="8">08</option>
+                                <option value="9">09</option>
+                                <option value="10">10</option>
+                            </select>
+                        </div>
+
+                        <!-- Button -->
+                        <button type="submit">Otel Ara</button>
+                    </form>
+
+
+                    @if (Model.Hotels != null && Model.Hotels.Any())
+                    {
+                        <h3>Otel Listesi</h3>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Hotel Resim</th>
+                                    <th>Hotel</th>
+                                    <th>Review Score</th>
+                                    <th>Review Score</th>
+                                    <th>Hotel Url</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (int i = 0; i < Model.Hotels.Count; i++)
+                                {
+                                    <tr>
+                                        <td>@(i + 1)</td>
+                                        <td> <img src="@Model.Hotels[i].main_photo_url" style="width:75px; height:75px; border-radius:14px" /> </td>
+                                        <td>@Model.Hotels[i].hotel_name</td>
+                                        <td>@Model.Hotels[i].review_score</td>
+                                        <td>@Model.Hotels[i].review_score_word</td>
+                                        <td> <a href="/Home/OtelDetail/@Model.Hotels[i].hotel_id">Otel Detayı İçin Tıklayınız</a> </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="about-us-area">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-12 col-lg-6">
+                <div class="about-text text-center mb-100">
+                    <div class="section-heading text-center">
+                        <h2>Unutulmaz Anıların Adresi</h2>
+                    </div>
+                    <p>Otelimiz, misafirlerine evlerinin konforunu aratmayacak lüks odalar sunmaktadır. Eşsiz hizmet anlayışımız ve güler yüzlü personelimizle size özel bir konaklama deneyimi vadediyoruz. Tesisimizdeki her detay, tatilinizin en iyi şekilde geçmesi için özenle planlanmıştır. Şehrin merkezine yakınlığı ile kolay ulaşım imkanı sunar.</p>
+                    <div class="about-key-text">
+                        <h6><span class="fa fa-check"></span> Lüks ve Konforlu Konaklama Seçenekleri</h6>
+                        <h6><span class="fa fa-check"></span> Merkezi Konumda Kolay Ulaşım İmkanı</h6>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+                <div class="about-thumbnail homepage mb-100">
+                    <!-- First Img -->
+                    <div class="first-img wow fadeInUp" data-wow-delay="100ms">
+                        <img src="/palatin/img/bg-img/5.jpg" alt="">
+                    </div>
+                    <!-- Second Img -->
+                    <div class="second-img wow fadeInUp" data-wow-delay="200ms">
+                        <img src="/palatin/img/bg-img/6.jpg" alt="">
+                    </div>
+                    <!-- Third Img-->
+                    <div class="third-img wow fadeInUp" data-wow-delay="300ms">
+                        <img src="/palatin/img/bg-img/7.jpg" alt="">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+@await Html.PartialAsync("Pool", Model.PoolData)
+
+<section class="d-flex justify-content-center align-items-center mt-5">
+    <div class="book-now-area">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-10">
+                    <div class="book-now-form">
+                        <form onsubmit="return false;">
+                            <!-- Form Group -->
+                            <div class="form-group d-flex flex-row" style="min-width:80% !important;">
+                                <label>Gezi Rotası İçin Şehir Giriniz: </label>
+                                <input id="cityInput" type="text" style="height:30px;width:450px;" />
+                            </div>
+
+                            <!-- Button -->
+                            <button id="btnGen" type="submit">Gezi Rotası Oluştur</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="modal fade" id="itineraryModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">AI Gezi Rotası</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                Yükleniyor...
+            </div>
+        </div>
+    </div>
+</div>
+
+<br />
+<br />
+<br />
+
+<div class="blog-area section-padding-0-100">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="palatin-blog-posts">
+
+                    <div class="single-blog-post mb-100">
+
+                        <div class="blog-post-thumb">
+                            <img src="img/blog-img/1.jpg" alt="">
+                        </div>
+
+                        <div id="yemekOneriAlani">
+                            <div class="post-content">
+                                <a class="post-date btn palatin-btn">Günün Yemeği</a>
+
+                                <h4 class="post-title">Lütfen Yemek Öner Butonuna Tıklayın</h4>
+                                <p>Butona tıklayarak günün spesiyal yemeğini öğrenebilirsiniz.</p>
+
+                                <button id="yemekOnerButton" class="btn btn-primary">
+                                    🍽 Yemek Öner
+                                </button>
+
+                                <div id="yukleniyorMesaji" style="display:none; margin-top:10px;">
+                                    <strong>⏳ Yükleniyor...</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="contact-area d-flex flex-wrap align-items-center">
+    <div class="home-map-area">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d22236.40558254599!2d-118.25292394686001!3d34.057682914027104!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2c75ddc27da13%3A0xe22fdf6f254608f4!2z4Kay4Ka4IOCmj-CmnuCnjeCmnOCnh-CmsuCnh-CmuCwg4KaV4KeN4Kav4Ka-4Kay4Ka_4Kar4KeL4Kaw4KeN4Kao4Ka_4Kav4Ka84Ka-LCDgpq7gpr7gprDgp43gppXgpr_gpqgg4Kav4KeB4KaV4KeN4Kak4Kaw4Ka-4Ka34KeN4Kaf4KeN4Kaw!5e0!3m2!1sbn!2sbd!4v1532328708137" allowfullscreen></iframe>
+    </div>
+    <div class="contact-info">
+        <div class="section-heading wow fadeInUp" data-wow-delay="100ms">
+            <div class="line-"></div>
+            <h2>İletişim Bilgilerimiz</h2>
+            <h5>Konumumuz, rezervasyonlarınız ve diğer tüm talepleriniz için bize kolayca ulaşabilirsiniz. Size yardımcı olmaktan mutluluk duyarız. Misafir memnuniyeti bizim için her zaman önceliklidir.</h5>
+        </div>
+        <h4 class="wow fadeInUp" data-wow-delay="300ms">Adres: Cumhuriyet Cad. No: 123, Kadıköy, İstanbul, Türkiye</h4>
+        <h5 class="wow fadeInUp" data-wow-delay="400ms">+90 212 555 55 55</h5>
+        <h5 class="wow fadeInUp" data-wow-delay="500ms">info@otelpalatin.com</h5>
+        <div class="social-info mt-50 wow fadeInUp" data-wow-delay="600ms">
+            <a href="#"><i class="fa fa-pinterest fa-2x" aria-hidden="true"></i></a>
+            <a href="#"><i class="fa fa-facebook fa-2x" aria-hidden="true"></i></a>
+            <a href="#"><i class="fa fa-twitter fa-2x" aria-hidden="true"></i></a>
+            <a href="#"><i class="fa fa-dribbble fa-2x" aria-hidden="true"></i></a>
+            <a href="#"><i class="fa fa-behance fa-2x" aria-hidden="true"></i></a>
+            <a href="#"><i class="fa fa-linkedin fa-2x" aria-hidden="true"></i></a>
+        </div>
+    </div>
+</section>
+
+<footer class="footer-area">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-12 col-lg-5">
+                <div class="footer-widget-area mt-50">
+                    <a href="#" class="d-block mb-5"><img src="~/palatin/img/core-img/logo.png" alt="Otel Logosu"></a>
+                    <p>Konuklarımıza en kaliteli hizmeti ve unutulmaz bir konaklama deneyimi sunmayı hedefliyoruz. Otelimiz, huzur ve konforun mükemmel dengesini arayanlar için ideal bir adrestir. </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="footer-widget-area mt-50">
+                    <h6 class="widget-title mb-5">Haritada Konumumuz</h6>
+                    <iframe style="width:150px; height:150px" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d22236.40558254599!2d-118.25292394686001!3d34.057682914027104!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2c75ddc27da13%3A0xe22fdf6f254608f4!2z4Kay4Ka4IOCmj-CmnuCnjeCmnOCnh-CmsuCnh-CmuCwg4KaV4KeN4Kav4Ka-4Kay4Ka_4Kar4KeL4Kaw4KeN4Kao4Ka_4Kav4Ka84Ka-LCDgpq7gpr7gprDgp43gppXgpr_gpqgg4Kav4KeB4KaV4KeN4Kak4Kaw4Ka-4Ka34KeN4Kaf4KeN4Kaw!5e0!3m2!1sbn!2sbd!4v1532328708137" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="footer-widget-area mt-50">
+                    <h6 class="widget-title mb-5">E-Bültenimize Abone Olun</h6>
+                    <form action="#" method="post" class="subscribe-form">
+                        <input type="email" name="subscribe-email" id="subscribeemail" placeholder="E-Posta Adresiniz">
+                        <button type="submit">Abone Ol</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div class="copywrite-text mt-30">
+                    <p>
+                        <a href="#">
+                            Telif Hakkı &copy;<script>document.write(new Date().getFullYear());</script> Tüm Hakları Saklıdır | Bu tema <i class="fa fa-heart-o" aria-hidden="true"></i> ile <a href="https://colorlib.com" target="_blank">Colorlib</a> tarafından yapılmıştır.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.getElementById('btnGen').addEventListener('click', async () => {
+        const city = document.getElementById('cityInput').value.trim();
+        if (!city) {
+            alert("Lütfen bir şehir girin");
+            return;
+        }
+
+        document.getElementById('modalBody').innerHTML = "Yükleniyor...";
+        var modal = new bootstrap.Modal(document.getElementById('itineraryModal'));
+        modal.show();
+
+        const res = await fetch('/Home/GetItinerary', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(city)
+        });
+
+        if (!res.ok) {
+            document.getElementById('modalBody').innerHTML = "Hata oluştu.";
+            return;
+        }
+
+        const text = await res.text();
+        try {
+            const apiResponse = JSON.parse(text);
+
+            let jsonText = apiResponse
+                .candidates?.[0]
+                ?.content
+                ?.parts?.[0]
+                ?.text;
+
+            if (!jsonText) {
+                throw new Error("API yanıtında beklenen gezi rotası metni bulunamadı.");
+            }
+
+            const jsonStartMarker = "```json";
+            const jsonEndMarker = "```";
+
+            if (jsonText.startsWith(jsonStartMarker)) {
+                jsonText = jsonText.substring(jsonStartMarker.length).trimStart();
+            }
+
+            if (jsonText.endsWith(jsonEndMarker)) {
+                jsonText = jsonText.substring(0, jsonText.lastIndexOf(jsonEndMarker)).trimEnd();
+            }
+
+            const data = JSON.parse(jsonText);
+
+            let html = '<ul class="list-group">';
+            data.forEach(item => {
+                html += `<li class="list-group-item">
+                           <h5>${item.title}</h5>
+                           <p>${item.description}</p>
+                           <small><em>${item.tip}</em></small>
+                         </li>`;
+            });
+            html += '</ul>';
+            document.getElementById('modalBody').innerHTML = html;
+        } catch (e) {
+            console.error("Gezi rotası JSON ayrıştırma hatası:", e);
+            document.getElementById('modalBody').innerText = "Hata: Gezi rotası formatı işlenemedi. Detaylar için konsolu kontrol edin. Ham yanıt:\n" + text;
+        }
+    });
+</script>
+
+<script>
+
+    document.getElementById('yemekOnerButton').addEventListener('click', async () => {
+        const resultArea = document.getElementById('yemekOneriAlani');
+        const loader = document.getElementById('yukleniyorMesaji');
+        const btn = document.getElementById('yemekOnerButton');
+
+        loader.style.display = 'block';
+        btn.disabled = true;
+
+        try {
+            const res = await fetch('/Home/GetFoodSuggestion');
+
+            if (!res.ok) throw new Error("API Hatası");
+
+            const text = await res.text();
+            const apiResponse = JSON.parse(text);
+
+
+            let jsonText = apiResponse.candidates?.[0]?.content?.parts?.[0]?.text;
+
+            if (!jsonText) throw new Error("Metin bulunamadı");
+
+            const jsonStartMarker = "```json";
+            const jsonEndMarker = "```";
+            if (jsonText.includes(jsonStartMarker)) {
+                jsonText = jsonText.replace(jsonStartMarker, "").replace(jsonEndMarker, "").trim();
+            } else if (jsonText.startsWith("```")) {
+                 jsonText = jsonText.replace(/```/g, "").trim();
+            }
+
+            const foodData = JSON.parse(jsonText);
+
+            resultArea.innerHTML = `
+                <div class="post-content">
+                    <a class="post-date btn palatin-btn" href="#">Günün Yemeği</a>
+                    <h4 class="post-title">${foodData.yemekAdi}</h4>
+                    <p class="mb-30">${foodData.aciklama}</p>
+                    <div class="post-meta">
+                        <p><i class="fa fa-cutlery"></i> Mutfak: <strong>${foodData.mutfak}</strong></p>
+                    </div>
+                     <button onclick="location.reload()" class="btn palatin-btn mt-3">Başka Bir Öneri İçin Sayfayı Yenile</button>
+                </div>`;
+
+        } catch (error) {
+            console.error(error);
+            loader.style.display = 'none';
+            btn.disabled = false;
+            alert("Yemek önerisi alınırken bir hata oluştu. Lütfen tekrar deneyin.");
+        }
+    });
+</script>

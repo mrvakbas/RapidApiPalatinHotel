@@ -1,0 +1,54 @@
+﻿@model PoolViewModel
+
+<section class="pool-area section-padding-100 bg-img bg-fixed" style="background-image: url(/palatin/img/bg-img/4.png);">
+    <div class="container">
+        <div class="row justify-content-end">
+            <div class="col-12 col-lg-7">
+                <div class="pool-content text-center wow fadeInUp" data-wow-delay="300ms">
+                    <div class="section-heading text-center white">
+                        <h2>Yolculuk Rehberi</h2>
+                        <p>Tatil keyfiniz için gerekli olan anlık piyasa verileri ve hava durumu elinizin altında. Keyifli Tatiller 😊</p>
+                    </div>
+
+                    <div class="contaier">
+                        <div class="row d-flex justify-content-center align-items-center">
+                         <div class="col-12 col-sm-4">
+                            <div class="pool-feature">
+                                <i class="icon-beach"></i>
+                                    <div class="d-flex position-relative justify-content-center align-items-center">
+                                        <img src="https://w7.pngwing.com/pngs/546/46/png-transparent-weather-forecasting-severe-weather-storm-weather-free-text-heart-logo-thumbnail.png" class="flex-shrink-0" alt="..." style="width:60px;height:60px; margin-left:10px; margin-right:10px">
+                                        <div class="mt-3">
+                                            <span class="mt-0 text-white">Hava Durumu</span>
+                                            <p>İstanbul</p>
+                                            <p class="text-white">Sıcaklık: @ViewBag.TemperatureC °C</p>
+                                        </div>
+                                    </div>
+                            </div>
+                        </div> 
+                            <div class="col-12 col-sm-4">
+                                <div class="pool-feature">
+                                    <i class="icon-swimming-pool"></i>
+                                    <p>Döviz Kurları</p>
+                                    <p>Try/Usd: @ViewBag.usd</p>
+                                    <p>Try/Eur: @ViewBag.eur </p>
+                                    <p>Try/Gbp: @ViewBag.gbp</p>
+                                </div>
+                            </div>
+                            <div class="col-12 col-sm-4">
+                                <div class="pool-feature">
+                                    <i class="icon-cocktail-1"></i>
+                                    <p>Kripto Kurları</p>
+                                    <p>Bitcoin: @ViewBag.btc </p>
+                                    <p>Etherium:@ViewBag.eth </p>
+                                    <p>Bnb: @ViewBag.bnb </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Button -->
+                    <a href="#" class="btn palatin-btn mt-50">Detayları incele</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
